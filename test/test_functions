@@ -555,7 +555,7 @@ cvmfs_mount() {
     cvmfs_mount_direct $repositories
   fi
 
-  $proberunner cvmfs_config probe || return 101
+  $proberunner bash -x cvmfs_config probe || return 101
 
   return 0
 }
