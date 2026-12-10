@@ -1765,6 +1765,8 @@ cvmfs_probe() {
         if [ $? -ne 0 ]; then
           echo "Failed!"
           RETVAL=1
+          systemctl status --no-pager --full autofs || :
+          ps axfu
         else
           echo "OK"
         fi
