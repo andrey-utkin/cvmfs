@@ -16,6 +16,7 @@ compare_file_checksum() {
 }
 
 cvmfs_run_test() {
+    gateway_rr enable
     set_up_repository_gateway test.repo.org || return 1
 
     echo "*** Pre-checks"
@@ -282,6 +283,7 @@ cvmfs_run_test() {
     (set +e; find ${repo_storage}/data -type f -name *C; true) | rev | cut -d"/" -f 1-2 | rev | tr -d "/C" | sort | uniq > actual_catalogs.txt
     diff reflog_catalogs.txt actual_catalogs.txt || return 111
 
+    gateway_rr disable
     return 0
 }
 
